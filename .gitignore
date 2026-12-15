@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Local hardware recordings, acquisition scripts, and evaluation artifacts
+/data/
+
+# Virtual envs
+.venv/
+.venv-*/
+venv/
+
+# Generated MJCF (drive-actuator injection writes these next to the source model)
+robots/**/.sim_generated_*.xml
+
+# OS / editor
+.DS_Store
+*.swp

@@ -1,0 +1,7 @@
+<mujoco model="vega_1p_ft readme">
+  <!-- README preview of vega_1p_ft.xml: renders to vega_1p_ft.png with scripts/render_readme.py. -->
+  <include file="../vega_1p_ft.xml"/>
+  <!-- The robot's meshdir is relative to this file, one directory down. -->
+  <compiler meshdir="../assets"/>
+  <include file="studio.xml"/>
+</mujoco>

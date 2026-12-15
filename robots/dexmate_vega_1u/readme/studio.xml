@@ -1,0 +1,45 @@
+<mujoco model="readme studio">
+  <!-- Studio for the README previews, after MuJoCo Menagerie's scenes. The lights face a camera at
+       azimuth 150 degrees (render.json). MuJoCo 4.1's Filament renderer reads the filament.* custom
+       data: ground-truth ambient occlusion, soft shadows and tone mapping. -->
+  <visual>
+    <global fovy="34"/>
+    <quality offsamples="8"/>
+    <headlight ambient="0.2 0.2 0.2" diffuse="0.2 0.2 0.2" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="readme_floor" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="readme_floor" texture="readme_floor" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <!-- At the floor height of the Vega 1U scenes, below the stand's wheels. -->
+    <geom name="readme_floor" type="plane" pos="0 0 -0.1869" size="0 0 0.05" material="readme_floor" group="1"
+      contype="0" conaffinity="0"/>
+    <!-- key light from above, in front -->
+    <light type="directional" pos="0 0 4" dir="-0.4545 0.4545 -0.766" castshadow="true" diffuse="1.6 1.6 1.6"
+      specular="0.3 0.3 0.3"/>
+    <!-- fill from the side -->
+    <light type="directional" pos="0 0 4" dir="-0.7424 -0.5198 -0.4226" castshadow="false" diffuse="1 1 1"
+      specular="0.3 0.3 0.3"/>
+    <!-- rim light from behind the robot -->
+    <light type="directional" pos="0 0 4" dir="0.7424 -0.5198 -0.4226" castshadow="false" diffuse="0.5 0.5 0.5"
+      specular="0.3 0.3 0.3"/>
+  </worldbody>
+
+  <custom>
+    <numeric name="filament.ao.enabled" data="1"/>
+    <text name="filament.ao.type" data="ground_truth"/>
+    <text name="filament.ao.quality" data="ultra"/>
+    <numeric name="filament.ao.radius" data="0.2"/>
+    <numeric name="filament.ao.strength" data="1.2"/>
+    <text name="filament.shadows.type" data="soft"/>
+    <numeric name="filament.shadows.map_size" data="8192"/>
+    <text name="filament.cg.tone_mapping" data="pbr_neutral"/>
+    <numeric name="filament.cg.exposure" data="0.8"/>
+  </custom>
+</mujoco>

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dexmujoco"
+version = "0.2.0"
+description = "MuJoCo-backed fake robot server for dexcontrol — drive a simulated Dexmate robot with the unmodified dexcontrol client over the dexcomm/Zenoh protocol."
+authors = [{ name = "Dexmate", email = "contact@dexmate.ai" }]
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+keywords = ["robot", "mujoco", "simulation", "dexcontrol", "zenoh"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Robot Framework :: Library",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+]
+dependencies = [
+    "mujoco>=3.5",
+    "numpy>=1.26.4",
+    "loguru>=0.7.0",
+    "dexcomm>=0.6.0rc2",
+    "dexbot-utils>=0.4.5",
+    "dexcontrol>=0.8.1",
+]
+
+[project.optional-dependencies]
+dev = ["ruff", "pytest>=7.4.0", "absl-py", "lxml"]
+
+[project.scripts]
+dexmujoco = "dexmujoco.launcher:main"
+
+[project.urls]
+Repository = "https://github.com/dexmate-ai/dexmujoco"
+
+[tool.hatch.build.targets.wheel]
+dev-mode-dirs = ["."]
+only-include = [
+    "dexmujoco",
+    "robots",
+]
+# README previews and internal mesh notes are not part of the installed package.
+exclude = [
+    "robots/*/readme",
+    "robots/*/MESHES.md",
+]
+
+[tool.hatch.build.targets.wheel.sources]
+"robots" = "dexmujoco/robots"
+
+[tool.hatch.build.targets.wheel.force-include]
+"LICENSE" = "dexmujoco/LICENSE"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/data"]
+
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I001"]
+ignore = ["E501"]
